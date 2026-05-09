@@ -2,11 +2,13 @@
 // Since I am prototyping I will make dummy types to implement later 
 #include <math.h>
 #include <stdint.h>
-typedef uint32_t i32;
-typedef uint64_t time_tag;
-typedef float_t f32;
-typedef char str;
-typedef uint32_t blob;
+typedef struct {uint32_t i;}i32;
+typedef struct {uint64_t tt;} time_tag;
+typedef struct {float_t f;}f32;
+typedef struct {char str[];}str;
+typedef struct {uint32_t b;}blob;
+ 
+
 
 typedef enum Data_Type{
 	INT32,
@@ -44,4 +46,23 @@ typedef struct Message{
 	Type_Tag_String tts;
 	Argument *args;
 }Message;
+
+// Bundles
+typedef struct {} Bundle;
+
+typedef union {
+	Message m;
+	Bundle *b;
+}Possible_Bundle_Unions;
+
+typedef struct Bundle_Element{
+	int32_t Size;
+	Possible_Bundle_Unions *Content;
+}Bundle_Element;
+
+struct Bundle{
+	// Assuming the OSC-string is '#bundle'
+	time_tag tt;
+
+}Bundle;
 
