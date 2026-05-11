@@ -1,0 +1,17 @@
+[
+  {
+    "directory": "/home/benma/dev/osc",
+    "command": "gcc -Iinclude -std=c11 -c src/tests.c -o src/tests.o",
+    "file": "src/tests.c"
+  },
+  {
+    "directory": "/home/benma/dev/osc",
+    "command": "gcc -Iinclude -std=c11 -c src/data_types.c -o src/data_types.o",
+    "file": "src/data_types.c"
+  },
+  {
+    "directory": "/home/benma/dev/osc",
+    "command": "gcc -Iinclude -std=c11 -c src/output_parser.c -o src/output_parser.o",
+    "file": "src/output_parser.c"
+  }
+]

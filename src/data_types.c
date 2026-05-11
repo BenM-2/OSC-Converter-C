@@ -19,7 +19,7 @@ typedef enum Data_Type{
 }Data_Type;
 
 typedef struct Address_Pattern {
-	char  ap;
+	char  ap[];
 }Address_Pattern;
 
 typedef struct Type_Tag_String {
@@ -48,21 +48,19 @@ typedef struct Message{
 }Message;
 
 // Bundles
-typedef struct {} Bundle;
-
-typedef union {
-	Message m;
-	Bundle *b;
-}Possible_Bundle_Unions;
-
 typedef struct Bundle_Element{
 	int32_t Size;
-	Possible_Bundle_Unions *Content;
+	union {
+		Message m;
+		struct Bundle *b;
+	} *Content;
 }Bundle_Element;
 
-struct Bundle{
+typedef struct Bundle{
 	// Assuming the OSC-string is '#bundle'
 	time_tag tt;
 
+	// Bundle Elements
+	Bundle_Element *Elements;
 }Bundle;
 
